@@ -102,7 +102,7 @@ function renderLessons(){let q=(document.getElementById('search')?.value||'').to
 function filterSubject(id){go('Biblioteca');document.getElementById('subjectFilter').value=subjects.find(s=>s.id===id).name;renderLessons()}
 let studyPage=0;
 function primaryResourcesFor(lesson){
- const cycle=lesson.level.includes('2°')?'Segundo Ciclo':'Primer Ciclo';
+ const cycle=/[4-6]°/.test(lesson.level)?'Segundo Ciclo':'Primer Ciclo';
  const nap='https://www.educ.ar/recursos/132575/nap-educacion-primaria-primer-ciclo';
  const napSecond='https://www.educ.ar/recursos/132576/nap-educacion-primaria-segundo-ciclo';
  const commons='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(lesson.title);
